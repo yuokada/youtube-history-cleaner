@@ -1,0 +1,335 @@
+/* Hide YouTube's popup menu briefly while programmatic 1-click delete runs */
+html.ythc-silent-menu ytd-popup-container tp-yt-iron-dropdown {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Flex alignment for row menu wrapper so ✕ sits cleanly beside ⋮ */
+.ythc-menu-flex {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+/* Base 1-click delete button */
+.ythc-oneclick-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  padding: 0;
+  z-index: 5;
+  user-select: none;
+}
+
+html:not([dark]) .ythc-oneclick-btn {
+  border-color: rgba(0, 0, 0, 0.14);
+  background: rgba(0, 0, 0, 0.05);
+  color: #0f0f0f;
+}
+
+.ythc-oneclick-btn:hover {
+  background: #e11d48 !important;
+  border-color: #e11d48 !important;
+  color: #ffffff !important;
+  transform: scale(1.06);
+}
+
+.ythc-oneclick-btn:active {
+  transform: scale(0.96);
+}
+
+.ythc-oneclick-btn[disabled] {
+  opacity: 0.5;
+  cursor: wait;
+  transform: none;
+}
+
+/* Shorts shelf card positioning */
+.ythc-card-host {
+  position: relative !important;
+  display: block;
+}
+
+.ythc-oneclick-card {
+  position: absolute !important;
+  top: 8px !important;
+  right: 8px !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  background: rgba(15, 15, 15, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(4px);
+  z-index: 12 !important;
+}
+
+/* Deleted item visual state */
+.ythc-item-deleting {
+  opacity: 0.45 !important;
+  pointer-events: none !important;
+  transition: opacity 0.15s ease;
+}
+
+.ythc-item-deleted {
+  opacity: 0.18 !important;
+  filter: grayscale(1) !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s ease;
+}
+
+ytd-browse[page-subtype="history"] yt-lockup-view-model.ythc-item-deleted,
+ytd-browse[page-subtype="history"] ytd-video-renderer.ythc-item-deleted {
+  max-height: 36px !important;
+  overflow: hidden !important;
+  margin-bottom: 4px !important;
+}
+
+/* Per-shelf bulk delete button */
+.ythc-shelf-clear-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 78, 106, 0.45);
+  background: rgba(225, 29, 72, 0.14);
+  color: #ff6b81;
+  border-radius: 16px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.15s ease, color 0.15s ease;
+  vertical-align: middle;
+}
+
+html:not([dark]) .ythc-shelf-clear-btn {
+  color: #be123c;
+  background: rgba(225, 29, 72, 0.09);
+  border-color: rgba(190, 18, 60, 0.35);
+}
+
+.ythc-shelf-clear-btn:hover {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+}
+
+.ythc-shelf-clear-btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Sidebar Bulk Shorts Cleaner Panel */
+#ythc-panel {
+  box-sizing: border-box;
+  margin: 0 0 20px 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--yt-spec-raised-background, rgba(255, 255, 255, 0.06));
+  border: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.12));
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  font-family: "Roboto", "Noto Sans JP", sans-serif;
+  max-width: 380px;
+}
+
+html:not([dark]) #ythc-panel {
+  background: #f8f9fa;
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #0f0f0f;
+}
+
+#ythc-panel.ythc-panel-inline {
+  max-width: 680px;
+  margin: 12px 0 18px 0;
+}
+
+.ythc-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ythc-panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ythc-panel-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  white-space: nowrap;
+}
+
+html:not([dark]) .ythc-panel-badge {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.ythc-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.ythc-preset-chip {
+  appearance: none;
+  border: 1px solid var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.15));
+  background: transparent;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+html:not([dark]) .ythc-preset-chip {
+  border-color: rgba(0, 0, 0, 0.16);
+  color: #0f0f0f;
+}
+
+.ythc-preset-chip:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+html:not([dark]) .ythc-preset-chip:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.ythc-preset-chip.active {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ythc-custom-dates {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.ythc-custom-dates.visible {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.ythc-date-input {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: inherit;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  flex: 1;
+  min-width: 118px;
+}
+
+html:not([dark]) .ythc-date-input {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.22);
+}
+
+.ythc-range-preview {
+  font-size: 12px;
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.ythc-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ythc-run-btn {
+  flex: 1;
+  appearance: none;
+  border: none;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #e11d48;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.ythc-run-btn:hover:not([disabled]) {
+  background: #be123c;
+}
+
+.ythc-run-btn[disabled] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ythc-stop-btn {
+  display: none;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+html:not([dark]) .ythc-stop-btn {
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+.ythc-stop-btn.visible {
+  display: inline-block;
+}
+
+.ythc-status {
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--yt-spec-text-secondary, #aaaaaa);
+  min-height: 18px;
+}
+
+.ythc-status.success {
+  color: #34d399;
+}
+
+html:not([dark]) .ythc-status.success {
+  color: #047857;
+}
+
+.ythc-status.error {
+  color: #fb7185;
+}
