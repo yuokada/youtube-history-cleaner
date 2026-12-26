@@ -1,11 +1,23 @@
 {
   "name": "youtube-history-cleaner",
+  "version": "1.0.0",
+  "description": "YouTubeの再生履歴ページに個別ワンクリック削除（✕）ボタンと、期間指定のショート履歴一括削除パネルを追加します。",
+  "type": "module",
   "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "compile": "wxt prepare && tsc --noEmit",
     "check": "biome check --error-on-warnings",
     "format": "biome format --write"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.12"
+    "@biomejs/biome": "2.6.12",
+    "typescript": "7.0.2",
+    "wxt": "0.21.5"
   }
 }

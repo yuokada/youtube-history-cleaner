@@ -1,6 +1,6 @@
 # YouTube History One-Click & Shorts Cleaner
 
-YouTubeの再生履歴ページ（`https://www.youtube.com/feed/history`）を便利にする自作Chrome拡張機能（Manifest V3）です。
+YouTubeの再生履歴ページ（`https://www.youtube.com/feed/history`）を便利にする自作Chrome拡張機能（Manifest V3）です。[WXT](https://wxt.dev/) でビルドします。
 
 ## 主な機能
 
@@ -21,22 +21,34 @@ YouTubeの再生履歴ページ（`https://www.youtube.com/feed/history`）を�
 
 ## Chromeへの導入手順（無料・ストア公開不要）
 
-1. Google Chromeのアドレスバーに `chrome://extensions` と入力して開きます。
-2. 画面右上の **「デベロッパー モード」** をオンにします。
-3. 左上の **「パッケージ化されていない拡張機能を読み込む」** をクリックします。
-4. このフォルダ（`/Users/yuokada/works/youtube-history-cleaner`）を選択します。
-5. `https://www.youtube.com/feed/history` を開く（すでに開いている場合はページを再読み込み `Cmd + R` する）と有効になります。
+1. Node.js 22.12 以降（npm を含む）を用意し、リポジトリのルートでビルドします。
 
-## 開発時のチェック
+   ```sh
+   npm ci
+   npm run build
+   ```
 
-Node.js（npm を含む）と [pre-commit](https://pre-commit.com/#install) を用意し、リポジトリのルートで実行します。
+2. Chrome で `chrome://extensions` を開き、**「デベロッパー モード」** をオンにします。
+3. **「パッケージ化されていない拡張機能を読み込む」** をクリックし、生成された `.output/chrome-mv3` フォルダを選びます。
+4. `https://www.youtube.com/feed/history` を開きます。すでに開いている場合はページを再読み込みしてください。
+
+以前リポジトリのルートから読み込んでいた場合は、旧拡張を無効にして、ビルド済みのフォルダを読み込んでください。
+
+## 開発
+
+- `npm run dev` で WXT の開発モードを起動します。
+- `npm run compile` で WXT の型を生成し、TypeScript をチェックします。
+- `npm run zip` で配布用 ZIP を `.output` に作成します。
+- `npm run check` で JavaScript・TypeScript・JSON・CSS の整形と静的解析をチェックします。
+- `npm run format` で Biome の対象ファイルを整形します。
+
+WXT は `wxt.config.ts` と `entrypoints/` からマニフェストと拡張機能の各ファイルを生成します。履歴ページへの注入は `entrypoints/content/`、ツールバーのポップアップは `entrypoints/popup/` にあります。
+
+コミット時のチェックを使うには、[pre-commit](https://pre-commit.com/#install) を用意してリポジトリのルートで実行します。
 
 ```sh
-npm ci
 pre-commit install
 ```
 
-- `npm run check` で JavaScript・JSON・CSS の整形と静的解析をチェックします。
-- `npm run format` で Biome の対象ファイルを整形します。
 - コミット時はステージ済みのファイルを対象に、Biome に加え、YAML の構文・行末の空白・ファイル末尾の改行をチェックします。空白や改行が自動修正された場合は、修正を確認して再度ステージしてください。
 - `pre-commit run --all-files` で、コミット前のチェックを全追跡ファイルに対して手動で実行できます。

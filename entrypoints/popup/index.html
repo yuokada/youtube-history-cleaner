@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <title>YouTube History Cleaner</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <h1>⚡ YT History Cleaner</h1>
+    <p id="desc">YouTubeの再生履歴ページでワンクリック削除とショート一括削除を行います。</p>
+
+    <button id="open-history-btn" class="btn primary">YouTube 再生履歴ページを開く</button>
+
+    <div id="quick-actions">
+      <button class="btn" data-preset="today">🗑 今日のショート履歴を削除</button>
+      <button class="btn" data-preset="week">🗑 過去1週間のショート履歴を削除</button>
+      <button class="btn" data-preset="month">🗑 今月（1日〜）のショート履歴を削除</button>
+      <div class="note">※細かい日付指定や個別「✕」削除はページ上のパネルから操作できます。</div>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

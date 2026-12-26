@@ -1,7 +1,6 @@
-(() => {
-  // biome-ignore lint/suspicious/noRedundantUseStrict: Chrome loads this file as a classic script.
-  "use strict";
+import { browser } from "wxt/browser";
 
+export function startHistoryCleaner() {
   const REMOVE_LABELS = ["再生履歴から削除", "Remove from watch history"];
   const MENU_BUTTON_SELECTOR = [
     'button:not([data-ythc-btn])[aria-label="その他の操作"]',
@@ -1156,20 +1155,18 @@
   }
 
   // Listen for quick commands from the toolbar popup
-  if (typeof chrome !== "undefined" && chrome.runtime?.onMessage) {
-    chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-      if (msg?.type === "YTHC_PING") {
-        sendResponse({ onHistoryPage: isHistoryPage(), bulkRunning });
-        return true;
-      }
-      if (msg?.type === "YTHC_RUN_PRESET" && isHistoryPage()) {
-        runBulkShortsDelete(msg.preset || "week");
-        sendResponse({ started: true });
-        return true;
-      }
-      return false;
-    });
-  }
+  browser.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+    if (msg?.type === "YTHC_PING") {
+      sendResponse({ onHistoryPage: isHistoryPage(), bulkRunning });
+      return true;
+    }
+    if (msg?.type === "YTHC_RUN_PRESET" && isHistoryPage()) {
+      runBulkShortsDelete(msg.preset || "week");
+      sendResponse({ started: true });
+      return true;
+    }
+    return false;
+  });
 
   // YouTube SPA navigation & DOM mutation hooks
   window.addEventListener("yt-navigate-finish", () => {
@@ -1202,4 +1199,4 @@
       scheduleEnhance();
     });
   }
-})();
+}

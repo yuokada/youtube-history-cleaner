@@ -1,7 +1,17 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "files": {
-    "includes": ["**/*.js", "**/*.json", "**/*.css", "!!node_modules", "!!.venv", "!!wt"]
+    "includes": [
+      "**/*.js",
+      "**/*.ts",
+      "**/*.json",
+      "**/*.css",
+      "!!node_modules",
+      "!!.output",
+      "!!.wxt",
+      "!!.venv",
+      "!!wt"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -20,8 +30,7 @@
       "quoteStyle": "double",
       "semicolons": "always",
       "trailingCommas": "none"
-    },
-    "globals": ["chrome"]
+    }
   },
   "json": {
     "formatter": {
@@ -30,7 +39,7 @@
   },
   "overrides": [
     {
-      "includes": ["styles.css"],
+      "includes": ["entrypoints/content/style.css"],
       "linter": {
         "rules": {
           "complexity": { "noImportantStyles": "off" },

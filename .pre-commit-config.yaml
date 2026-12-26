@@ -11,4 +11,4 @@ repos:
         name: Biome
         entry: npm run --silent check --
         language: system
-        files: \.(js|json|css)$
+        files: \.(js|ts|json|css)$
