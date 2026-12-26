@@ -26,3 +26,17 @@ YouTubeの再生履歴ページ（`https://www.youtube.com/feed/history`）を�
 3. 左上の **「パッケージ化されていない拡張機能を読み込む」** をクリックします。
 4. このフォルダ（`/Users/yuokada/works/youtube-history-cleaner`）を選択します。
 5. `https://www.youtube.com/feed/history` を開く（すでに開いている場合はページを再読み込み `Cmd + R` する）と有効になります。
+
+## 開発時のチェック
+
+Node.js（npm を含む）と [pre-commit](https://pre-commit.com/#install) を用意し、リポジトリのルートで実行します。
+
+```sh
+npm ci
+pre-commit install
+```
+
+- `npm run check` で JavaScript・JSON・CSS の整形と静的解析をチェックします。
+- `npm run format` で Biome の対象ファイルを整形します。
+- コミット時はステージ済みのファイルを対象に、Biome に加え、YAML の構文・行末の空白・ファイル末尾の改行をチェックします。空白や改行が自動修正された場合は、修正を確認して再度ステージしてください。
+- `pre-commit run --all-files` で、コミット前のチェックを全追跡ファイルに対して手動で実行できます。

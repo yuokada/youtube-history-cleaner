@@ -28,7 +28,11 @@ html.ythc-silent-menu ytd-popup-container tp-yt-iron-dropdown {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
   padding: 0;
   z-index: 5;
   user-select: none;
@@ -113,7 +117,9 @@ ytd-browse[page-subtype="history"] ytd-video-renderer.ythc-item-deleted {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
   vertical-align: middle;
 }
 
@@ -281,7 +287,9 @@ html:not([dark]) .ythc-date-input {
   background: #e11d48;
   color: #ffffff;
   cursor: pointer;
-  transition: background 0.15s ease, opacity 0.15s ease;
+  transition:
+    background 0.15s ease,
+    opacity 0.15s ease;
 }
 
 .ythc-run-btn:hover:not([disabled]) {

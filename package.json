@@ -1,0 +1,11 @@
+{
+  "name": "youtube-history-cleaner",
+  "private": true,
+  "scripts": {
+    "check": "biome check --error-on-warnings",
+    "format": "biome format --write"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12"
+  }
+}
