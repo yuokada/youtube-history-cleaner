@@ -1,2 +1,19 @@
 [tools]
 node = "24.12.0"
+
+[tasks.check]
+description = "Biome でコード整形と静的解析をチェック"
+run = "npm run check"
+
+[tasks.compile]
+description = "WXT の型生成と TypeScript の型チェックを実行"
+run = "npm run compile"
+
+[tasks.build]
+description = "拡張機能を .output/chrome-mv3 にビルド"
+run = "npm run build"
+
+[tasks.zip]
+description = "静的解析・型チェックを実行し、Chrome Web Store 提出用 ZIP を .output に生成"
+depends = ["check", "compile"]
+run = "npm run zip"
