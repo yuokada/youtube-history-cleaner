@@ -39,6 +39,7 @@ YouTubeの再生履歴ページ（`https://www.youtube.com/feed/history`）を�
 - `npm run dev` で WXT の開発モードを起動します。
 - `npm run compile` で WXT の型を生成し、TypeScript をチェックします。
 - `npm run zip`（または `mise run zip`）で配布・ストア提出用 ZIP を `.output` に作成します（`mise run zip` は事前に `check` と `compile` も自動実行します）。
+- `mise run clean` でビルド成果物（`.output`）と WXT の生成キャッシュ（`.wxt`）を削除します。
 - `npm run check` で JavaScript・TypeScript・JSON・CSS の整形と静的解析をチェックします。
 - `npm run format` で Biome の対象ファイルを整形します。
 

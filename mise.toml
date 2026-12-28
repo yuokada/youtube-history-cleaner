@@ -17,3 +17,7 @@ run = "npm run build"
 description = "静的解析・型チェックを実行し、Chrome Web Store 提出用 ZIP を .output に生成"
 depends = ["check", "compile"]
 run = "npm run zip"
+
+[tasks.clean]
+description = "ビルド成果物（.output）と WXT キャッシュ（.wxt）を削除"
+run = "rm -rf .output .wxt"
