@@ -1,6 +1,9 @@
 import { defineConfig } from "wxt";
 
 export default defineConfig({
+  zip: {
+    name: "history-cleaner-for-youtube"
+  },
   manifest: {
     name: "History One-Click & Shorts Cleaner for YouTube",
     permissions: ["activeTab"],
