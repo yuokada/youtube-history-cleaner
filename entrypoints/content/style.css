@@ -1,3 +1,5 @@
+@import "../../assets/accent-colors.css";
+
 /* Hide YouTube's popup menu briefly while programmatic 1-click delete runs */
 html.ythc-silent-menu ytd-popup-container tp-yt-iron-dropdown {
   opacity: 0 !important;
@@ -45,8 +47,8 @@ html:not([dark]) .ythc-oneclick-btn {
 }
 
 .ythc-oneclick-btn:hover {
-  background: #e11d48 !important;
-  border-color: #e11d48 !important;
+  background: var(--ythc-accent) !important;
+  border-color: var(--ythc-accent) !important;
   color: #ffffff !important;
   transform: scale(1.06);
 }
@@ -124,18 +126,19 @@ ytd-browse[page-subtype="history"] ytd-video-renderer.ythc-item-deleted {
 }
 
 html:not([dark]) .ythc-shelf-clear-btn {
-  color: #be123c;
+  color: var(--ythc-accent-dark);
   background: rgba(225, 29, 72, 0.09);
   border-color: rgba(190, 18, 60, 0.35);
 }
 
 .ythc-shelf-clear-btn:hover {
-  background: #e11d48;
-  border-color: #e11d48;
+  background: var(--ythc-accent);
+  border-color: var(--ythc-accent);
   color: #ffffff;
 }
 
-.ythc-shelf-clear-btn[disabled] {
+.ythc-shelf-clear-btn[disabled],
+.ythc-run-btn[disabled] {
   opacity: 0.55;
   cursor: not-allowed;
 }
@@ -229,8 +232,8 @@ html:not([dark]) .ythc-preset-chip:hover {
 }
 
 .ythc-preset-chip.active {
-  background: #e11d48;
-  border-color: #e11d48;
+  background: var(--ythc-accent);
+  border-color: var(--ythc-accent);
   color: #ffffff;
   font-weight: 600;
 }
@@ -276,42 +279,35 @@ html:not([dark]) .ythc-date-input {
   gap: 8px;
 }
 
-.ythc-run-btn {
-  flex: 1;
+.ythc-run-btn,
+.ythc-stop-btn {
   appearance: none;
-  border: none;
   border-radius: 8px;
   padding: 9px 12px;
   font-size: 13px;
   font-weight: 600;
-  background: #e11d48;
-  color: #ffffff;
   cursor: pointer;
+}
+
+.ythc-run-btn {
+  flex: 1;
+  border: none;
+  background: var(--ythc-accent);
+  color: #ffffff;
   transition:
     background 0.15s ease,
     opacity 0.15s ease;
 }
 
 .ythc-run-btn:hover:not([disabled]) {
-  background: #be123c;
-}
-
-.ythc-run-btn[disabled] {
-  opacity: 0.55;
-  cursor: not-allowed;
+  background: var(--ythc-accent-dark);
 }
 
 .ythc-stop-btn {
   display: none;
-  appearance: none;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 8px;
-  padding: 9px 12px;
-  font-size: 13px;
-  font-weight: 600;
   background: transparent;
   color: inherit;
-  cursor: pointer;
 }
 
 html:not([dark]) .ythc-stop-btn {

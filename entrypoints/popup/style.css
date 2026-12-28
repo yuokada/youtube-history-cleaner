@@ -1,3 +1,5 @@
+@import "../../assets/accent-colors.css";
+
 body {
   margin: 0;
   padding: 14px;
@@ -42,13 +44,13 @@ p {
   border-color: rgba(255, 255, 255, 0.28);
 }
 .btn.primary {
-  background: #e11d48;
-  border-color: #e11d48;
+  background: var(--ythc-accent);
+  border-color: var(--ythc-accent);
   color: #ffffff;
   text-align: center;
 }
 .btn.primary:hover {
-  background: #be123c;
+  background: var(--ythc-accent-dark);
 }
 #quick-actions {
   display: none;
